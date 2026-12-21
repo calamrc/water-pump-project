@@ -224,7 +224,9 @@ static void handle_timer_state(const struct timer_state_msg *msg)
 
 	case TIMER_STATE_RUNNING:
 		draw_main_screen(minutes, seconds, false);
-		if (msg->remaining_seconds <= 10 && msg->remaining_seconds > 0) {
+		if (msg->prev_state == TIMER_STATE_SETTING) {
+			publish_feedback(FEEDBACK_ACTION_PULSE, 150);
+		} else if (msg->remaining_seconds <= 10 && msg->remaining_seconds > 0) {
 			publish_feedback(FEEDBACK_ACTION_PULSE, 500);
 		}
 		break;
